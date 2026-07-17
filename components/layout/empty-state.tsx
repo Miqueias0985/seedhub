@@ -1,0 +1,2 @@
+import { Sparkles } from "lucide-react";
+export function EmptyState({ title, description }: { title: string; description: string }) { return <section className="grid min-h-72 place-items-center rounded-xl border border-dashed bg-card p-8 text-center"><div><span className="mx-auto mb-4 grid size-10 place-items-center rounded-full bg-muted"><Sparkles size={18}/></span><h2 className="font-medium">{title}</h2><p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-muted-foreground">{description}</p></div></section>; }

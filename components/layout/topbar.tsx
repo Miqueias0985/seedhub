@@ -1,0 +1,6 @@
+"use client";
+import { Bell, Menu, Moon, Search, Sun } from "lucide-react";
+import { useTheme } from "next-themes";
+import { Button } from "@/components/ui/button";
+import { signOut } from "@/app/auth/actions";
+export function Topbar() { const { resolvedTheme, setTheme } = useTheme(); return <header className="flex h-16 items-center justify-between border-b bg-background px-4 md:px-8"><Button variant="ghost" className="md:hidden" aria-label="Open navigation"><Menu size={18}/></Button><div className="hidden w-full max-w-sm items-center gap-2 rounded-md border bg-card px-3 py-2 text-sm text-muted-foreground md:flex"><Search size={16}/><span>Search anything...</span><kbd className="ml-auto text-xs">⌘ K</kbd></div><div className="ml-auto flex items-center gap-1"><Button variant="ghost" className="hidden sm:inline-flex" aria-label="Search"><Search size={18}/></Button><Button variant="ghost" aria-label="Notifications"><Bell size={18}/></Button><Button variant="ghost" aria-label="Toggle dark mode" onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>{resolvedTheme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</Button><form action={signOut}><Button type="submit" variant="ghost" className="ml-2 grid size-8 rounded-full bg-muted p-0 text-xs font-medium" aria-label="Sign out">AG</Button></form></div></header>; }
